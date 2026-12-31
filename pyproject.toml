@@ -1,0 +1,47 @@
+[project]
+name = "tokenmart"
+description = "An itemized receipt for what Claude Code bought with your tokens, and what it didn't need to"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Doyoung Kim", email = "kdyoung1221@gmail.com" }]
+requires-python = ">=3.9"
+dependencies = []
+dynamic = ["version"]
+keywords = ["claude-code", "tokens", "cost", "receipt", "cli"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+tokenmart = "tokenmart.cli:main"
+
+[project.urls]
+Repository = "https://github.com/DYKim-1221/tokenmart"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/tokenmart/__init__.py"
+
+[dependency-groups]
+dev = ["mypy", "pytest", "ruff"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "B905"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
