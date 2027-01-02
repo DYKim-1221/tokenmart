@@ -5,7 +5,7 @@ pictures is always the same session. It costs $4.10, and day by day the receipt 
 Newest first.
 
 - [x] What a session cost
-- [ ] It prints by itself
+- [x] It prints by itself
 - [ ] Korean
 - [ ] What the tokens bought
 - [ ] A stamp and a coupon
@@ -14,6 +14,20 @@ Newest first.
 - [ ] A whole week on one receipt
 - [ ] Tried on a Mac, on Windows and on long real sessions
 - [ ] `uvx tokenmart`, from PyPI
+
+## Day 2 · January 1, 2027
+
+<img src="docs/log/day-02.webp" width="567" alt="Claude Code after /exit, with the receipt below">
+
+**Added**
+
+- Token Mart is a plugin for Claude Code now. Leave a session with `/exit`, and its receipt prints below.
+- It stays quiet after `/clear` and in sessions that a script runs.
+- If it can't read a log, it says so and where to report it.
+
+**Needed next**
+
+- A receipt in Korean
 
 ## Day 1 · December 31, 2026
 

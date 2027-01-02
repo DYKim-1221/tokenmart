@@ -54,6 +54,7 @@ class Session:
     id: str
     folder: str
     threads: list[list[Event]]  # the main agent first, then every subagent
+    entrypoint: str = ""  # "cli" for a terminal, "sdk-cli" for claude -p
 
     @property
     def calls(self) -> list[Call]:
@@ -78,13 +79,17 @@ def read_session(path: Path) -> Session:
         rows = list(read_rows(file))
         for row in rows:
             session.folder = session.folder or row.get("cwd", "")
+            session.entrypoint = session.entrypoint or row.get("entrypoint", "")
         session.threads.append(read_thread(rows))
     return session
 
 
 def read_rows(path: Path) -> Iterator[dict[str, Any]]:
+    wanted = (b'"assistant"', b'"user"')
     with path.open("rb") as lines:
         for line in lines:
+            if not any(word in line for word in wanted):
+                continue
             try:
                 row = json.loads(line)
             except ValueError:

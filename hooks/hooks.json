@@ -1,0 +1,12 @@
+{
+  "description": "Prints the receipt at the end of a session",
+  "hooks": {
+    "SessionEnd": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/receipt.py"] }
+        ]
+      }
+    ]
+  }
+}

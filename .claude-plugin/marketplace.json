@@ -1,0 +1,12 @@
+{
+  "name": "tokenmart",
+  "description": "An itemized receipt for your Claude Code sessions",
+  "owner": { "name": "Doyoung Kim", "url": "https://github.com/DYKim-1221" },
+  "plugins": [
+    {
+      "name": "tokenmart",
+      "source": "./",
+      "description": "Prints a receipt when a Claude Code session ends."
+    }
+  ]
+}

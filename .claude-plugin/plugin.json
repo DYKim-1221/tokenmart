@@ -1,0 +1,10 @@
+{
+  "name": "tokenmart",
+  "displayName": "Token Mart",
+  "description": "Prints a receipt when a Claude Code session ends.",
+  "author": { "name": "Doyoung Kim", "url": "https://github.com/DYKim-1221" },
+  "homepage": "https://github.com/DYKim-1221/tokenmart",
+  "repository": "https://github.com/DYKim-1221/tokenmart",
+  "license": "MIT",
+  "keywords": ["tokens", "cost", "usage", "receipt"]
+}
